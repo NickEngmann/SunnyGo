@@ -21,9 +21,32 @@ class SunnyGoTests: XCTestCase {
         super.tearDown()
     }
     
-    func testExample() {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
+    func testHexStringToUIColorValid() {
+        // Test valid hex color conversion
+        let vc = ViewController()
+        let color = vc.hexStringToUIColor(hex: "#FF5733")
+        XCTAssertNotEqual(color, UIColor.gray, "Should not return gray for valid hex")
+    }
+    
+    func testHexStringToUIColorInvalidLength() {
+        // Test invalid hex color (wrong length)
+        let vc = ViewController()
+        let color = vc.hexStringToUIColor(hex: "#ABC")
+        XCTAssertEqual(color, UIColor.gray, "Should return gray for invalid hex length")
+    }
+    
+    func testHexStringToUIColorNoPrefix() {
+        // Test hex color without # prefix
+        let vc = ViewController()
+        let color = vc.hexStringToUIColor(hex: "FF5733")
+        XCTAssertNotEqual(color, UIColor.gray, "Should handle hex without # prefix")
+    }
+    
+    func testHexStringToUIColorWhitespace() {
+        // Test hex color with whitespace
+        let vc = ViewController()
+        let color = vc.hexStringToUIColor(hex: "  #FF5733  ")
+        XCTAssertNotEqual(color, UIColor.gray, "Should handle hex with whitespace")
     }
     
     func testPerformanceExample() {
